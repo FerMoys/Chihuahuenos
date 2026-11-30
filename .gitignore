@@ -1,0 +1,27 @@
+.DS_Store
+
+# Dependencias
+node_modules/
+
+# Builds
+.next/
+dist/
+build/
+coverage/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Respaldos
+backup/
+*.sql
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

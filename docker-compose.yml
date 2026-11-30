@@ -1,0 +1,71 @@
+name: chihuahuenos-api
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: chihuahuenos-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: ${DATABASE_USER:-postgres}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Debes definir DATABASE_PASSWORD en .env}
+      POSTGRES_DB: ${DATABASE_NAME:-chihuahuenos}
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${DATABASE_USER:-postgres} -d ${DATABASE_NAME:-chihuahuenos}"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./chihuahuenos-api
+      dockerfile: Dockerfile
+
+    container_name: chihuahuenos-api
+    restart: unless-stopped
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    env_file:
+      - .env
+
+    environment:
+      PORT: 3005
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      TYPEORM_SYNC: "true"
+
+    ports:
+      - "3005:3005"
+
+  frontend:
+    build:
+      context: ./chihuahuenos-front
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:3005
+
+    container_name: chihuahuenos-front
+    restart: unless-stopped
+
+    depends_on:
+      - api
+
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
