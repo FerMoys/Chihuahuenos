@@ -1,4 +1,4 @@
-# Chihuahuenos
+# Chihuahueños
 
 Sistema web para la gestión de reservaciones de transporte, desarrollado con una arquitectura de frontend, backend y base de datos PostgreSQL, utilizando Docker Compose para facilitar su instalación y ejecución.
 
