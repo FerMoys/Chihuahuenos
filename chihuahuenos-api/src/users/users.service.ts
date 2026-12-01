@@ -40,9 +40,7 @@ export class UsersService {
       userPhoneNumber: createUserDto.userPhoneNumber,
       userEmail: createUserDto.userEmail,
       userPassword: hashedPassword,
-      userRoles: createUserDto.userRoles?.length
-        ? createUserDto.userRoles
-        : ['Client'],
+      userRoles: ['Client'],
     });
 
     const savedUser = await this.usersRepository.save(user);
