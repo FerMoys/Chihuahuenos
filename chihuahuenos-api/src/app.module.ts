@@ -1,3 +1,4 @@
+import { DatabaseSeedModule } from './database-seed/database-seed.module.js';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -34,6 +35,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     BookingsModule,
     TicketsModule,
     ScheduleModule.forRoot(),
+
     ConfigModule.forRoot({
       isGlobal: true,
     }),
@@ -72,6 +74,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     BookingsModule,
     TicketsModule,
     IdentityDocumentsModule,
+
+    // Seed al final, después de configurar TypeORM
+    DatabaseSeedModule,
   ],
   controllers: [AppController],
   providers: [AppService],
